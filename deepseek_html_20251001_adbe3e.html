@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembelajaran Interaktif: Bentuk Akar</title>
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #7209b7;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --warning: #f72585;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7ff;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        nav {
+            background-color: white;
+            padding: 1rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        nav li {
+            margin: 0 1rem;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        nav a:hover, nav a.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        
+        section {
+            background-color: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: none;
+        }
+        
+        section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h1, h2, h3 {
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+        
+        p {
+            margin-bottom: 1rem;
+        }
+        
+        .card {
+            background-color: var(--light);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .example {
+            background-color: #e9f7ff;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        
+        .formula {
+            background-color: #f0f8ff;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .quiz-container, .game-container {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .question {
+            margin-bottom: 1.5rem;
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .option {
+            background-color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+        }
+        
+        .option:hover {
+            background-color: #e9ecef;
+        }
+        
+        .option.selected {
+            border-color: var(--primary);
+            background-color: #e3f2fd;
+        }
+        
+        .option.correct {
+            border-color: #28a745;
+            background-color: #d4edda;
+        }
+        
+        .option.incorrect {
+            border-color: #dc3545;
+            background-color: #f8d7da;
+        }
+        
+        .explanation {
+            background-color: #fff3cd;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            display: none;
+        }
+        
+        .game-level {
+            display: none;
+        }
+        
+        .game-level.active {
+            display: block;
+        }
+        
+        .worksheet-page {
+            display: none;
+        }
+        
+        .worksheet-page.active {
+            display: block;
+        }
+        
+        .learning-style {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .style-card {
+            flex: 1;
+            min-width: 250px;
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+        
+        .visual {
+            border-top: 4px solid #4cc9f0;
+        }
+        
+        .auditory {
+            border-top: 4px solid #f72585;
+        }
+        
+        .kinesthetic {
+            border-top: 4px solid #7209b7;
+        }
+        
+        .icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            .options {
+                grid-template-columns: 1fr;
+            }
+            
+            .learning-style {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Pembelajaran Interaktif Matematika</h1>
+        <p>Materi: Bentuk Akar untuk Kelas 10 SMA</p>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#" class="nav-link active" data-target="materi">Materi Pembelajaran</a></li>
+            <li><a href="#" class="nav-link" data-target="contoh">Contoh Soal</a></li>
+            <li><a href="#" class="nav-link" data-target="kuis">Kuis Interaktif</a></li>
+            <li><a href="#" class="nav-link" data-target="game">Game Matematika</a></li>
+            <li><a href="#" class="nav-link" data-target="worksheet">Lembar Kerja</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <!-- Materi Pembelajaran -->
+        <section id="materi" class="active">
+            <h2>Materi Pembelajaran: Bentuk Akar</h2>
+            
+            <div class="card">
+                <h3>Apa Itu Bentuk Akar?</h3>
+                <p>Bentuk akar adalah akar dari suatu bilangan yang hasilnya bukan bilangan rasional (bilangan bulat atau pecahan). Bentuk akar biasanya ditulis dengan simbol √ (radikal).</p>
+                
+                <div class="formula">
+                    √a, di mana a ≥ 0
+                </div>
+                
+                <p>Bentuk akar memiliki sifat-sifat tertentu yang memudahkan dalam operasi matematika.</p>
+            </div>
+            
+            <div class="card">
+                <h3>Sifat-Sifat Bentuk Akar</h3>
+                
+                <div class="formula">
+                    √(a × b) = √a × √b
+                </div>
+                
+                <div class="formula">
+                    √(a / b) = √a / √b, dengan b ≠ 0
+                </div>
+                
+                <div class="formula">
+                    a√c + b√c = (a + b)√c
+                </div>
+                
+                <div class="formula">
+                    a√c - b√c = (a - b)√c
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>Merasionalkan Bentuk Akar</h3>
+                <p>Merasionalkan bentuk akar adalah proses mengubah penyebut pecahan yang mengandung bentuk akar menjadi bilangan rasional.</p>
+                
+                <h4>1. Penyebut Berbentuk √a</h4>
+                <div class="example">
+                    <p>Contoh: 3/√2 = 3/√2 × √2/√2 = 3√2/2</p>
+                </div>
+                
+                <h4>2. Penyebut Berbentuk a + √b atau a - √b</h4>
+                <div class="example">
+                    <p>Contoh: 5/(3+√2) = 5/(3+√2) × (3-√2)/(3-√2) = 5(3-√2)/(9-2) = (15-5√2)/7</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Contoh Soal -->
+        <section id="contoh">
+            <h2>Contoh Soal dan Pembahasan</h2>
+            
+            <div class="card">
+                <h3>Contoh 1: Menyederhanakan Bentuk Akar</h3>
+                <p>Sederhanakan bentuk √50 + √18 - √8</p>
+                
+                <div class="example">
+                    <h4>Pembahasan:</h4>
+                    <p>√50 + √18 - √8 = √(25×2) + √(9×2) - √(4×2)</p>
+                    <p>= 5√2 + 3√2 - 2√2</p>
+                    <p>= (5 + 3 - 2)√2 = 6√2</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>Contoh 2: Operasi Perkalian Bentuk Akar</h3>
+                <p>Sederhanakan bentuk (2√3 + √2)(3√3 - 2√2)</p>
+                
+                <div class="example">
+                    <h4>Pembahasan:</h4>
+                    <p>(2√3 + √2)(3√3 - 2√2) = 2√3×3√3 + 2√3×(-2√2) + √2×3√3 + √2×(-2√2)</p>
+                    <p>= 6×3 + (-4√6) + 3√6 + (-2×2)</p>
+                    <p>= 18 - 4√6 + 3√6 - 4</p>
+                    <p>= 14 - √6</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>Contoh 3: Merasionalkan Penyebut</h3>
+                <p>Rasionalkan bentuk 4/(√5 - √3)</p>
+                
+                <div class="example">
+                    <h4>Pembahasan:</h4>
+                    <p>4/(√5 - √3) = 4/(√5 - √3) × (√5 + √3)/(√5 + √3)</p>
+                    <p>= 4(√5 + √3)/(5 - 3)</p>
+                    <p>= 4(√5 + √3)/2</p>
+                    <p>= 2(√5 + √3)</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Kuis Interaktif -->
+        <section id="kuis">
+            <h2>Kuis Interaktif Bentuk Akar</h2>
+            
+            <div class="quiz-container">
+                <div class="question">
+                    <h3>Soal 1: Hasil dari √12 + √27 adalah...</h3>
+                    <div class="options">
+                        <div class="option" data-correct="true">5√3</div>
+                        <div class="option">13√3</div>
+                        <div class="option">5√6</div>
+                        <div class="option">13</div>
+                    </div>
+                    <div class="explanation">
+                        <p><strong>Pembahasan:</strong> √12 + √27 = √(4×3) + √(9×3) = 2√3 + 3√3 = 5√3</p>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>Soal 2: Bentuk sederhana dari (√5 + √3)² adalah...</h3>
+                    <div class="options">
+                        <div class="option">8</div>
+                        <div class="option" data-correct="true">8 + 2√15</div>
+                        <div class="option">5 + 2√15 + 3</div>
+                        <div class="option">2√15</div>
+                    </div>
+                    <div class="explanation">
+                        <p><strong>Pembahasan:</strong> (√5 + √3)² = (√5)² + 2(√5)(√3) + (√3)² = 5 + 2√15 + 3 = 8 + 2√15</p>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>Soal 3: Hasil dari 6/√3 adalah...</h3>
+                    <div class="options">
+                        <div class="option">2√3</div>
+                        <div class="option">3√2</div>
+                        <div class="option" data-correct="true">2√3</div>
+                        <div class="option">6√3</div>
+                    </div>
+                    <div class="explanation">
+                        <p><strong>Pembahasan:</strong> 6/√3 = 6/√3 × √3/√3 = 6√3/3 = 2√3</p>
+                    </div>
+                </div>
+                
+                <button id="check-answers" class="btn">Periksa Jawaban</button>
+                <button id="reset-quiz" class="btn" style="background-color: var(--warning);">Reset Kuis</button>
+            </div>
+        </section>
+        
+        <!-- Game Interaktif -->
+        <section id="game">
+            <h2>Game Matematika: Petualangan Bentuk Akar</h2>
+            <p>Selesaikan 5 level permainan untuk menguasai materi bentuk akar!</p>
+            
+            <div class="game-container">
+                <div class="game-level active" id="level-1">
+                    <h3>Level 1: Penjumlahan dan Pengurangan</h3>
+                    <p>Selesaikan: √8 + √18 - √2 = ?</p>
+                    <input type="text" id="answer-1" placeholder="Masukkan jawaban">
+                    <button class="btn check-level" data-level="1">Periksa</button>
+                    <div class="level-feedback"></div>
+                </div>
+                
+                <div class="game-level" id="level-2">
+                    <h3>Level 2: Perkalian</h3>
+                    <p>Selesaikan: (2√5)(3√2) = ?</p>
+                    <input type="text" id="answer-2" placeholder="Masukkan jawaban">
+                    <button class="btn check-level" data-level="2">Periksa</button>
+                    <div class="level-feedback"></div>
+                </div>
+                
+                <div class="game-level" id="level-3">
+                    <h3>Level 3: Pembagian</h3>
+                    <p>Selesaikan: √75 / √3 = ?</p>
+                    <input type="text" id="answer-3" placeholder="Masukkan jawaban">
+                    <button class="btn check-level" data-level="3">Periksa</button>
+                    <div class="level-feedback"></div>
+                </div>
+                
+                <div class="game-level" id="level-4">
+                    <h3>Level 4: Merasionalkan</h3>
+                    <p>Rasionalkan: 5/(√7 - √2)</p>
+                    <input type="text" id="answer-4" placeholder="Masukkan jawaban">
+                    <button class="btn check-level" data-level="4">Periksa</button>
+                    <div class="level-feedback"></div>
+                </div>
+                
+                <div class="game-level" id="level-5">
+                    <h3>Level 5: Tantangan Akhir</h3>
+                    <p>Sederhanakan: (3√2 + √3)² - (2√2 - √3)²</p>
+                    <input type="text" id="answer-5" placeholder="Masukkan jawaban">
+                    <button class="btn check-level" data-level="5">Periksa</button>
+                    <div class="level-feedback"></div>
+                </div>
+                
+                <div id="game-complete" style="display: none;">
+                    <h3>Selamat! Anda telah menyelesaikan semua level!</h3>
+                    <p>Anda telah menguasai materi bentuk akar dengan baik.</p>
+                    <button class="btn" id="restart-game">Main Lagi</button>
+                </div>
+                
+                <div class="game-progress">
+                    <h4>Progress: <span id="current-level">1</span>/5</h4>
+                    <div style="background-color: #e9ecef; height: 10px; border-radius: 5px;">
+                        <div id="progress-bar" style="background-color: var(--success); height: 100%; width: 20%; border-radius: 5px;"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Lembar Kerja -->
+        <section id="worksheet">
+            <h2>Lembar Kerja Kelompok: Eksplorasi Bentuk Akar</h2>
+            <p>Lembar kerja ini dirancang untuk memfasilitasi berbagai gaya belajar: visual, auditori, dan kinestetik.</p>
+            
+            <div class="learning-style">
+                <div class="style-card visual">
+                    <div class="icon">👁️</div>
+                    <h3>Pembelajar Visual</h3>
+                    <p>Belajar melalui gambar, diagram, dan warna. Gunakan kertas berwarna dan buat ilustrasi untuk memahami konsep.</p>
+                </div>
+                
+                <div class="style-card auditory">
+                    <div class="icon">👂</div>
+                    <h3>Pembelajar Auditori</h3>
+                    <p>Belajar melalui diskusi dan penjelasan lisan. Diskusikan konsep dengan suara keras dan jelaskan kepada teman.</p>
+                </div>
+                
+                <div class="style-card kinesthetic">
+                    <div class="icon">✋</div>
+                    <h3>Pembelajar Kinestetik</h3>
+                    <p>Belajar melalui gerakan dan manipulasi objek. Gunakan potongan kertas atau benda fisik untuk merepresentasikan bentuk akar.</p>
+                </div>
+            </div>
+            
+            <div class="worksheet-container">
+                <div class="worksheet-page active" id="page-1">
+                    <h3>Halaman 1: Mengenal Bentuk Akar</h3>
+                    <div class="card">
+                        <p><strong>Tugas:</strong> Diskusikan dalam kelompok, apa yang dimaksud dengan bentuk akar? Berikan 3 contoh bentuk akar dan 3 contoh yang bukan bentuk akar.</p>
+                        <textarea placeholder="Tulis jawaban kelompok di sini..." rows="4" style="width: 100%; padding: 0.5rem; margin-top: 1rem;"></textarea>
+                    </div>
+                    <button class="btn next-page" data-page="1">Lanjut ke Halaman 2</button>
+                </div>
+                
+                <div class="worksheet-page" id="page-2">
+                    <h3>Halaman 2: Sifat-Sifat Bentuk Akar</h3>
+                    <div class="card">
+                        <p><strong>Tugas Visual:</strong> Buat diagram yang menunjukkan sifat √(a×b) = √a × √b</p>
+                        <p><strong>Tugas Auditori:</strong> Jelaskan dengan kata-kata sendiri mengapa sifat tersebut benar</p>
+                        <p><strong>Tugas Kinestetik:</strong> Gunakan potongan kertas dengan luas berbeda untuk mendemonstrasikan sifat tersebut</p>
+                        <textarea placeholder="Tulis hasil diskusi kelompok di sini..." rows="4" style="width: 100%; padding: 0.5rem; margin-top: 1rem;"></textarea>
+                    </div>
+                    <button class="btn prev-page" data-page="2">Kembali</button>
+                    <button class="btn next-page" data-page="2">Lanjut ke Halaman 3</button>
+                </div>
+                
+                <div class="worksheet-page" id="page-3">
+                    <h3>Halaman 3: Operasi Bentuk Akar</h3>
+                    <div class="card">
+                        <p><strong>Tugas:</strong> Selesaikan soal berikut dalam kelompok dengan metode yang sesuai gaya belajar masing-masing anggota:</p>
+                        <p>1. √50 + √18 - √8 = ?</p>
+                        <p>2. (2√3)(5√6) = ?</p>
+                        <p>3. √75 / √3 = ?</p>
+                        <textarea placeholder="Tulis langkah penyelesaian dan jawaban di sini..." rows="4" style="width: 100%; padding: 0.5rem; margin-top: 1rem;"></textarea>
+                    </div>
+                    <button class="btn prev-page" data-page="3">Kembali</button>
+                    <button class="btn next-page" data-page="3">Lanjut ke Halaman 4</button>
+                </div>
+                
+                <div class="worksheet-page" id="page-4">
+                    <h3>Halaman 4: Merasionalkan Bentuk Akar</h3>
+                    <div class="card">
+                        <p><strong>Tugas:</strong> Rasionalkan bentuk-bentuk berikut dan jelaskan prosesnya:</p>
+                        <p>1. 5/√3</p>
+                        <p>2. 4/(√5 - 1)</p>
+                        <p>3. (√2 + √3)/(√2 - √3)</p>
+                        <textarea placeholder="Tulis proses dan hasil rasionalisasi di sini..." rows="4" style="width: 100%; padding: 0.5rem; margin-top: 1rem;"></textarea>
+                    </div>
+                    <button class="btn prev-page" data-page="4">Kembali</button>
+                    <button class="btn next-page" data-page="4">Lanjut ke Halaman 5</button>
+                </div>
+                
+                <div class="worksheet-page" id="page-5">
+                    <h3>Halaman 5: Aplikasi Bentuk Akar</h3>
+                    <div class="card">
+                        <p><strong>Tugas:</strong> Buatlah masalah kontekstual (soal cerita) yang melibatkan bentuk akar. Kemudian selesaikan masalah tersebut dan presentasikan solusinya.</p>
+                        <textarea placeholder="Tulis masalah dan solusinya di sini..." rows="6" style="width: 100%; padding: 0.5rem; margin-top: 1rem;"></textarea>
+                    </div>
+                    <button class="btn prev-page" data-page="5">Kembali</button>
+                    <button class="btn" id="submit-worksheet">Kumpulkan Lembar Kerja</button>
+                </div>
+                
+                <div id="worksheet-complete" style="display: none;">
+                    <h3>Lembar Kerja Telah Selesai!</h3>
+                    <p>Terima kasih telah menyelesaikan lembar kerja kelompok. Presentasikan hasil diskusi kelompok Anda di depan kelas.</p>
+                    <button class="btn" id="restart-worksheet">Kerjakan Lagi</button>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <p>&copy; 2023 Pembelajaran Interaktif Matematika - Bentuk Akar</p>
+        <p>Didesain untuk Kelas 10 SMA</p>
+    </footer>
+
+    <script>
+        // Navigasi antar section
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Hapus kelas active dari semua link dan section
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+                
+                // Tambahkan kelas active ke link yang diklik
+                this.classList.add('active');
+                
+                // Tampilkan section yang sesuai
+                const target = this.getAttribute('data-target');
+                document.getElementById(target).classList.add('active');
+            });
+        });
+        
+        // Kuis Interaktif
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', function() {
+                // Hapus selected dari semua option dalam pertanyaan yang sama
+                const question = this.closest('.question');
+                question.querySelectorAll('.option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                
+                // Tambahkan selected ke option yang diklik
+                this.classList.add('selected');
+            });
+        });
+        
+        document.getElementById('check-answers').addEventListener('click', function() {
+            document.querySelectorAll('.question').forEach(question => {
+                const selectedOption = question.querySelector('.option.selected');
+                if (selectedOption) {
+                    // Tampilkan penjelasan
+                    question.querySelector('.explanation').style.display = 'block';
+                    
+                    // Tandai jawaban benar/salah
+                    if (selectedOption.getAttribute('data-correct') === 'true') {
+                        selectedOption.classList.add('correct');
+                    } else {
+                        selectedOption.classList.add('incorrect');
+                        // Tandai juga jawaban yang benar
+                        question.querySelector('.option[data-correct="true"]').classList.add('correct');
+                    }
+                }
+            });
+        });
+        
+        document.getElementById('reset-quiz').addEventListener('click', function() {
+            document.querySelectorAll('.option').forEach(option => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+            });
+            document.querySelectorAll('.explanation').forEach(exp => {
+                exp.style.display = 'none';
+            });
+        });
+        
+        // Game Interaktif
+        let currentLevel = 1;
+        const answers = {
+            1: "5√2",
+            2: "6√10",
+            3: "5",
+            4: "(5√7 + 5√2)/5",
+            5: "17 + 10√6"
+        };
+        
+        document.querySelectorAll('.check-level').forEach(button => {
+            button.addEventListener('click', function() {
+                const level = parseInt(this.getAttribute('data-level'));
+                const answerInput = document.getElementById(`answer-${level}`);
+                const feedback = this.nextElementSibling;
+                
+                if (answerInput.value.trim() === answers[level]) {
+                    feedback.innerHTML = '<p style="color: green;">Benar! Jawaban Anda tepat.</p>';
+                    
+                    // Lanjut ke level berikutnya setelah 1.5 detik
+                    setTimeout(() => {
+                        if (level < 5) {
+                            document.getElementById(`level-${level}`).classList.remove('active');
+                            document.getElementById(`level-${level + 1}`).classList.add('active');
+                            currentLevel = level + 1;
+                            document.getElementById('current-level').textContent = currentLevel;
+                            document.getElementById('progress-bar').style.width = `${currentLevel * 20}%`;
+                        } else {
+                            document.getElementById('level-5').classList.remove('active');
+                            document.getElementById('game-complete').style.display = 'block';
+                        }
+                    }, 1500);
+                } else {
+                    feedback.innerHTML = '<p style="color: red;">Jawaban salah. Coba lagi!</p>';
+                }
+            });
+        });
+        
+        document.getElementById('restart-game').addEventListener('click', function() {
+            currentLevel = 1;
+            document.getElementById('game-complete').style.display = 'none';
+            document.getElementById('level-5').classList.remove('active');
+            document.getElementById('level-1').classList.add('active');
+            document.getElementById('current-level').textContent = currentLevel;
+            document.getElementById('progress-bar').style.width = '20%';
+            
+            // Reset input answers
+            for (let i = 1; i <= 5; i++) {
+                document.getElementById(`answer-${i}`).value = '';
+                document.querySelector(`#level-${i} .level-feedback`).innerHTML = '';
+            }
+        });
+        
+        // Lembar Kerja
+        document.querySelectorAll('.next-page').forEach(button => {
+            button.addEventListener('click', function() {
+                const currentPage = parseInt(this.getAttribute('data-page'));
+                document.getElementById(`page-${currentPage}`).classList.remove('active');
+                document.getElementById(`page-${currentPage + 1}`).classList.add('active');
+            });
+        });
+        
+        document.querySelectorAll('.prev-page').forEach(button => {
+            button.addEventListener('click', function() {
+                const currentPage = parseInt(this.getAttribute('data-page'));
+                document.getElementById(`page-${currentPage}`).classList.remove('active');
+                document.getElementById(`page-${currentPage - 1}`).classList.add('active');
+            });
+        });
+        
+        document.getElementById('submit-worksheet').addEventListener('click', function() {
+            document.getElementById('page-5').classList.remove('active');
+            document.getElementById('worksheet-complete').style.display = 'block';
+        });
+        
+        document.getElementById('restart-worksheet').addEventListener('click', function() {
+            document.getElementById('worksheet-complete').style.display = 'none';
+            document.getElementById('page-5').classList.remove('active');
+            document.getElementById('page-1').classList.add('active');
+            
+            // Reset textareas
+            document.querySelectorAll('textarea').forEach(textarea => {
+                textarea.value = '';
+            });
+        });
+    </script>
+</body>
+</html>
